@@ -64,6 +64,9 @@ router.route('/login')
         }
         console.log('사용자 로그인:', userid);
         let name = rows[0].name;
+        // 세션에 인증정보 저장
+        req.session.userid = userid;
+        req.session.name = name;
         return res.render('login_res', {error: false, name: name});
     } catch(err) {
         console.error('쿼리 실행 오류:', err); // 그 외 오류 발생 시
@@ -71,4 +74,17 @@ router.route('/login')
     }
 
 });
+
+// info에 대한 라우팅 경로
+router.route('/info') 
+.get((req,res) => {
+    // 세션에서 인증 정보 얻기
+    let userid = req.session.userid;
+    let name = req.session.name;
+    if( !userid || !name ) {
+        return res.status(401).send('로그인이 필요합니다.');
+    }
+    return res.status(200).send(`사용자 정보: ${userid} / ${name}`);
+});
+
 module.exports = router;
