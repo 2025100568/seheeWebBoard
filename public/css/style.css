@@ -1,29 +1,30 @@
-* {margin: 0; padding: 0; box-sizing: border-box;}
+* {margin: 0; padding: 0;}
 html {background-color: #FFF8F2;}
 body {width: 800px; margin: 30px auto; padding: 30px; background-color: #FFFFFF; border: 1px solid #D9532F;
-      font-family: "Gowun Dodum"; font-weight: 400; font-style: normal;
-      font-size: 15px; color: #333333; line-height: 1.6;}
-h1 {font-family: " Gowun Batang ", serif; font-weight: 400; font-style: normal; font-size: 24px;
+      font-family: "Gowun Dodum", sans-serif; font-weight: 400; font-style: normal;
+      font-size: 15px; color: #333333; line-height: 24px;}
+h1 {font-family: "Gowun Batang", serif; font-weight: 400; font-style: normal; font-size: 24px;
     color: #D9532F; height: 80px; line-height: 80px; margin-bottom: 20px; border-bottom: 2px solid #D9532F;
     background-image: url("/images/수야수호.png"); background-repeat: no-repeat; background-position: right center;}
 h3 {font-size: 16px; color: #D9532F; padding-left: 8px; margin-top: 20px; margin-bottom: 10px; border-left: 4px solid #D9532F;}
 p {margin-bottom: 12px;}
-hr {border: 0; border-top: 1px solid #D9532F; margin: 20px 0;}
+hr {border: 1px solid #D9532F; margin-top: 20px; margin-bottom: 20px;}
 a:link, a:visited {color: #333333; text-decoration: none;}
 a:hover, a:active {color: #D9532F; text-decoration: underline;}
 table {width: 100%; margin-bottom: 20px;}
 th {background-color: #FFF8F2; color: #D9532F; font-weight: bold; padding: 12px 8px;
     border-top: 2px solid #D9532F; border-bottom: 2px solid #D9532F; text-align: center; vertical-align: middle;}
 td {padding: 10px 8px; border-bottom: 1px solid #D9532F; text-align: center; vertical-align: middle;}
-input, textarea, button {font-family: "Gowun Dodum"; font-size: 14px; color: #333333;}
+input, textarea, button {font-family: "Gowun Dodum", sans-serif; font-size: 14px; color: #333333;}
 input, textarea {padding: 8px; border: 1px solid #333333; background-color: #FFFFFF;}
 input:focus, textarea:focus {border: 1px solid #D9532F; background-color: #FFF8F2;}
 td input, td textarea {width: 95%;}
-td label input, td .btn, td .btn2 {width: auto;}
+td label input {width: 15px;}
+td .btn, td .btn2 {width: 90px;}
 
 .smallbox {width: 440px; margin: 80px auto;}
-.header {padding-bottom: 12px; margin-bottom: 20px; border-bottom: 1px solid #D9532F; text-align: right; overflow: hidden;}
-.header span {float: left; font-weight: bold; color: #333333;}
+.header {padding: 10px; margin-bottom: 20px; background-color: #FFF8F2; border: 1px solid #D9532F; text-align: right;}
+.header span {margin-right: 15px; font-weight: bold; color: #333333;}
 .header strong {color: #D9532F;}
 .header a:link, .header a:visited {margin-left: 10px; font-weight: bold; color: #D9532F;}
 .num {width: 10%;}
