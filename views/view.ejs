@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>글보기</title>
+</head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Gowun+Dodum&family=IBM+Plex+Sans+KR&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<body>
+    <%- include('header') %>
+    <h1> 글보기 </h1>
+        <table>
+            <tr>
+                <td class="label"> 작성자 </td>
+                <td><%= row.userid %></td>
+            </tr>
+            <tr>
+                <td class="label"> 제목 </td>
+                <td><%= row.title %></td>
+            </tr>
+            <% if (row.tags) { %>
+            <tr>
+                <td class="label"> 해시태그 </td>
+                <td>
+                    <% row.tags.split(',').forEach(function(tag) { %>
+                        <a href="/board/list?tag=<%= tag.replace('#', '') %>"><%= tag %></a>
+                    <% }); %>
+                </td>
+            </tr>
+            <% } %>
+            <tr>
+                <td class="label"> 작성일 </td>
+                <td><%= row.reg_date %></td>
+            </tr>
+            <tr>
+                <td class="label"> 조회 </td>
+                <td><%= row.hit %></td>
+            </tr>
+            <tr>
+                <td class="label"> 내용 </td>
+                <!-- %=을 %-로 수정하면 html 출력-->
+                <!-- %- include('file') % -->
+                <td class="content"><%- row.content %></td>
+            </tr>
+        </table>
+        <table>
+            <% if (row.userid === userid) { %>
+            <tr>
+                <td width="50%"><a href="/board/edit/<%= row.idx %>">[수정]</a></td>
+                <td><a href="/board/del/<%= row.idx %>">[삭제]</a></td>
+            </tr>
+            <% } %>
+            <tr>
+                <td colspan="2"><a href="/board/list/<%= page %>">[목록]</a></td>
+            </tr>
+        </table>
+
+        <hr>
+        <h3>댓글 (<%= comments.length %>)</h3>
+        <table>
+            <% for(let i = 0; i < comments.length; i++) {
+                let c = comments[i];
+            %>
+            <tr>
+                <td><strong><%= c.userid %></strong></td>
+                <td><%= c.content %></td>
+                <td><%= c.reg_date %></td>
+                <td>
+                    <% if (c.userid === userid) { %>
+                    <form action="/board/comment/del/<%= c.cidx %>" method="post">
+                        <input type="hidden" name="bidx" value="<%= row.idx %>">
+                        <input type="submit" value="삭제" class="btn2">
+                    </form>
+                    <% } %>
+                </td>
+            </tr>
+            <% } %>
+        </table>
+        <form action="/board/comment/<%= row.idx %>" method="post">
+            <table>
+                <tr>
+                    <td><textarea name="content" cols="45" rows="3" placeholder="댓글을 입력하세요" required></textarea></td>
+                    <td><input type="submit" value="등록" class="btn"></td>
+                </tr>
+            </table>
+        </form>
+</body>
+</html>

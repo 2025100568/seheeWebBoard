@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>글삭제</title>
+</head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Gowun+Dodum&family=IBM+Plex+Sans+KR&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<body>
+    <%- include('header') %>
+    <h1>글삭제</h1>
+    <% if(error) { %>
+         <p style="color: red;"> 글 삭제 오류 입니다.</p>
+         <button class="btn2" onclick= "history.go(-1)">돌아가기</button> 
+    <% } else { %>
+         <p style="color: green;"> 글이 삭제되었습니다.</p>
+         <button class="btn" onclick= "location.href='/board/list/<%= page %>'">목록</button> 
+    <% } %>
+</body>
+</html>

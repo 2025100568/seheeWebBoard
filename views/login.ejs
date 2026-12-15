@@ -5,20 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>로그인</title>
 </head>
-<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Gowun+Dodum&family=IBM+Plex+Sans+KR&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<body class="smallbox">
     <h1> 로그인 </h1>
     <form name = "login" action = "" method ="post">
         <table>
             <tr>
-                <td> 아이디 </td>
+                <td class="label"> 아이디 </td>
                 <td><input type = "text" name = "userid" placeholder = "아이디 입력" required> </td>
             </tr>
             <tr>
-                <td> 암호 </td>
+                <td class="label"> 암호 </td>
                 <td><input type = "password" name = "passwd" placeholder = "암호 입력" required> </td>
             </tr>
             <tr>
-                <td colspan = "2"><input type = "reset" value = "초기화"> <input type = "submit" value = "로그인"></td>
+                <td colspan = "2">
+                    <input type = "reset" value = "초기화" class="btn2">
+                    <input type = "submit" value = "로그인" class="btn">
+                    <input type = "button" value = "회원가입" class="btn2" onclick = "location.href='/users/reg'">
+                </td>
             </tr>
         </table>
     </form>

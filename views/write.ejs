@@ -5,26 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글쓰기</title>
 </head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Gowun+Dodum&family=IBM+Plex+Sans+KR&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
 <body>
+    <%- include('header') %>
     <h1> 글쓰기 </h1>
     <form name = "write" action = "" method ="post">
         <table>
             <tr>
-                <td> 작성자 </td>
-                <td><input type = "text" name = "userid" placeholder = "아이디 입력" required> </td>
+                <td class="label"> 작성자 </td>
+                <td><input type = "text" name = "userid" value = "<%= userid %>" readonly required> </td>
             </tr>
             <tr>
-                <td> 제목 </td>
+                <td class="label"> 제목 </td>
                 <td><input type = "text" name = "title" placeholder = "제목 입력" required> </td>
             </tr>
             <tr>
-                <td> 내용 </td>
+                <td class="label"> 해시태그 </td>
+                <td>
+                    <label><input type="checkbox" name="tags" value="#한식" onclick="limitTags(this)"> #한식</label>
+                    <label><input type="checkbox" name="tags" value="#일식" onclick="limitTags(this)"> #일식</label>
+                    <label><input type="checkbox" name="tags" value="#중식" onclick="limitTags(this)"> #중식</label>
+                    <label><input type="checkbox" name="tags" value="#디저트" onclick="limitTags(this)"> #디저트</label>
+                    <label><input type="checkbox" name="tags" value="#양식" onclick="limitTags(this)"> #양식</label>
+                    <label><input type="checkbox" name="tags" value="#패스트푸드" onclick="limitTags(this)"> #패스트푸드</label>
+                </td>
+            </tr>
+            <tr>
+                <td class="label"> 내용 </td>
                 <td><textarea name = "content" cols = "30" rows = "10" required></textarea> </td>
             </tr>
             <tr>
-                <td colspan = "2"><input type = "reset" value = "초기화"> <input type = "submit" value = "등록"> </td>
+                <td colspan = "2"><input type = "reset" value = "초기화" class="btn2"> <input type = "submit" value = "등록" class="btn"> </td>
             </tr>
         </table>
     </form>
+    <script>
+        function limitTags(checkbox) {
+            const checked = document.querySelectorAll('input[name="tags"]:checked');
+            if (checked.length > 2) {
+                alert('해시태그는 최대 2개까지 선택할 수 있습니다.');
+                checkbox.checked = false;
+            }
+        }
+    </script>
 </body>
 </html>

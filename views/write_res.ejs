@@ -5,14 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> 글쓰기 </title>
 </head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Gowun+Dodum&family=IBM+Plex+Sans+KR&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
 <body>
+    <%- include('header') %>
     <h1> 글쓰기 </h1>
     <% if(error) {%>
        <p>글 등록 오류입니다.</p> 
-       <button onclick = "history.go(-1)">이전으로</button>
+       <button class="btn2" onclick = "history.go(-1)">이전으로</button>
     <%} else {%>
         <p>글이 정상적으로 등록되었습니다.</p>
-        <button onclick = "location.href = '/board/list'">목록</button>
+        <button class="btn" onclick = "location.href = '/board/list'">목록</button>
     <%} %>
 </body>
 </html>

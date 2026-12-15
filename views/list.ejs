@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게시판</title>
+</head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Gowun+Dodum&family=IBM+Plex+Sans+KR&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<body>
+    <%- include('header') %>
+    <h1>게시판</h1>
+
+    <% if (topRows && topRows.length > 0) { %>
+    <h3>인기 게시글 TOP 3</h3>
+    <table class="top">
+        <tr>
+            <th class="num">구분</th>
+            <th class="writer">작성자</th>
+            <th class="title">제 목</th>
+            <th class="date">작성일</th>
+            <th class="hit">조회</th>
+        </tr>
+        <% for(let i = 0 ; i < topRows.length ; i++ ) {
+            let top = topRows[i];
+        %>
+        <tr>
+            <td class="num">[인기]</td>
+            <td class="writer"><%= top.userid %></td>
+            <td class="title"><a href="/board/view/<%= top.idx %>"><%= top.title %></a></td>
+            <td class="date"><%= top.reg_date %></td>
+            <td class="hit"><%= top.hit %></td>
+        </tr>
+        <% } %>
+    </table>
+    <% } %>
+
+    <% if (tag) { %>
+    <p><strong>#<%= tag %></strong> 태그 게시글 목록 <button type="button" class="btn2" onclick="location.href='/board/list'">전체목록</button></p>
+    <% } %>
+
+    <table>
+        <tr>
+            <th class="num">글번호</th>
+            <th class="writer">작성자</th>
+            <th class="title">제 목</th>
+            <th class="date">작성일</th>
+            <th class="hit">조회</th>
+        </tr>
+        <% for(let i = 0 ; i < rows.length ; i++ ) {
+            let row = rows[i];
+        %>
+        <tr>
+            <td class="num"><%= row.idx %></td>
+            <td class="writer"><%= row.userid %></td>
+            <td class="title"><a href = "/board/view/<%= row.idx %>"><%= row.title %></a></td>
+            <td class="date"><%= row.reg_date %></td>
+            <td class="hit"><%= row.hit %></td>
+        </tr>
+        <% } %>
+    </table>
+    <%
+       let prev = Number(page)-1;
+       let next = Number(page)+1;
+       let tagQuery = tag ? `?tag=${tag}` : '';
+    %>
+    <table>
+          <tr>
+            <td width = "33%">
+                <% if( prev >= 0) { %>
+                <a href ="/board/list/<%= prev %><%= tagQuery %>">[이전]</a>
+                <% } %>
+            </td>
+            <td></td>
+            <td width = "33%">
+                <% if( next < totalPage ) { %>
+                <a href ="/board/list/<%= next %><%= tagQuery %>">[다음]</a>
+                <% } %>
+            </td>
+          </tr>
+    </table>
+    <button class="btn" onclick="location.href='/board/write'">글쓰기</button>
+</body>
+</html>

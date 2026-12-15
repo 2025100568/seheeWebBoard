@@ -39,8 +39,6 @@ router.route('/reg')
     }
 });
 
-
-
 // 라우팅 설정
 router.route('/login')
 .get((req,res) => {
@@ -67,12 +65,22 @@ router.route('/login')
         // 세션에 인증정보 저장
         req.session.userid = userid;
         req.session.name = name;
-        return res.render('login_res', {error: false, name: name});
+        return res.redirect('/board/list');
     } catch(err) {
         console.error('쿼리 실행 오류:', err); // 그 외 오류 발생 시
         return res.status(400).send('쿼리 실행 오류'); // 사용자 페이지에 알림
     }
+});
 
+router.route('/logout')
+.get((req, res) => {
+    req.session.destroy(err => {
+        if (err) {
+            console.error('로그아웃 오류:', err);
+            return res.status(400).send('로그아웃 오류');
+        }
+        return res.redirect('/users/login');
+    });
 });
 
 // info에 대한 라우팅 경로
